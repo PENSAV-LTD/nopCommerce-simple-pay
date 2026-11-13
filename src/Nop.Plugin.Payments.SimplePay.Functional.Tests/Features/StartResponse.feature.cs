@@ -216,14 +216,14 @@ this.ScenarioInitialize(scenarioInfo);
             await this.ScenarioCleanupAsync();
         }
         
-        [Xunit.SkippableFactAttribute(DisplayName="Payment url is included in the html page")]
+        [Xunit.SkippableFactAttribute(DisplayName="Payment url is used as the redirect destination")]
         [Xunit.TraitAttribute("FeatureTitle", "Simple Pay start response\'s tests")]
-        [Xunit.TraitAttribute("Description", "Payment url is included in the html page")]
-        public async System.Threading.Tasks.Task PaymentUrlIsIncludedInTheHtmlPage()
+        [Xunit.TraitAttribute("Description", "Payment url is used as the redirect destination")]
+        public async System.Threading.Tasks.Task PaymentUrlIsUsedAsTheRedirectDestination()
         {
             string[] tagsOfScenario = ((string[])(null));
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Payment url is included in the html page", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Payment url is used as the redirect destination", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 30
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -241,7 +241,7 @@ this.ScenarioInitialize(scenarioInfo);
     await testRunner.WhenAsync("StartRequest is sent for ValidResponse", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 33
-    await testRunner.ThenAsync("Response contains payment url", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+    await testRunner.ThenAsync("Response redirects to payment url", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

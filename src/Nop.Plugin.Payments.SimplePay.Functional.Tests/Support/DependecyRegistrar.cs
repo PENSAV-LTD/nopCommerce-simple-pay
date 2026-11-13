@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
 using Microsoft.AspNetCore.Mvc.Routing;
+using Microsoft.AspNetCore.Mvc.Abstractions;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
@@ -21,6 +23,7 @@ using Nop.Services.Localization;
 using Nop.Services.Orders;
 using Nop.Services.Helpers;
 using Reqnroll.Microsoft.Extensions.DependencyInjection;
+using Nop.Web.Framework.Mvc.Routing;
 
 namespace Nop.Plugin.Payments.SimplePay.Functional.Tests.Support;
 internal class DependecyRegistrar
@@ -35,6 +38,10 @@ internal class DependecyRegistrar
     [ScenarioDependencies]
     public static IServiceCollection CreateServices()
     {
+        SimplePaySettings = new SimplePaySettings { MerchantKey = "merchantkey", UseSandbox = false };
+        MockResponse = new Mock<HttpResponse>();
+        MockContext = new Mock<HttpContext>();
+
         var services = new ServiceCollection();
         IConfigurationRoot configuration = new ConfigurationBuilder().Build();
 
@@ -45,6 +52,9 @@ internal class DependecyRegistrar
         services.AddScoped<IOrderService>(sp =>
         {
             var mockOrderService = new Mock<IOrderService>();
+            mockOrderService
+                .Setup(x => x.GetOrderByIdAsync(OrderProvider.Order.Id))
+                .ReturnsAsync(OrderProvider.Order);
             mockOrderService
             .Setup(x => x.GetOrderItemsAsync(It.IsAny<int>(), It.IsAny<bool?>(), It.IsAny<bool?>(), It.IsAny<int>()))
             .ReturnsAsync(OrderProvider.OrderItems);
@@ -112,37 +122,16 @@ internal class DependecyRegistrar
         });
 
         services.AddScoped<IUrlHelperFactory>(sp => {
-            var mockUrlHelper = new Mock<IUrlHelper>();
-            mockUrlHelper
-                .Setup(x => x.Action(It.Is<UrlActionContext>(c =>
-                    c.Action == "Success" &&
-                    c.Controller == "SimplePayCallback"
-                )))
-                .Returns("http://localhost/simplepaycallback/success");
-            mockUrlHelper
-                .Setup(x => x.Action(It.Is<UrlActionContext>(c =>
-                    c.Action == "Fail" &&
-                    c.Controller == "SimplePayCallback"
-                )))
-                .Returns("http://localhost/simplepaycallback/fail");
-            mockUrlHelper
-                .Setup(x => x.Action(It.Is<UrlActionContext>(c =>
-                    c.Action == "Cancel" &&
-                    c.Controller == "SimplePayCallback"
-                )))
-                .Returns("http://localhost/simplepaycallback/cancel");
-            mockUrlHelper
-                .Setup(x => x.Action(It.Is<UrlActionContext>(c =>
-                    c.Action == "Timeout" &&
-                    c.Controller == "SimplePayCallback"
-                )))
-                .Returns("http://localhost/simplepaycallback/timeout");
+            var urlHelper = new SimplePayTestUrlHelper(new ActionContext(new DefaultHttpContext(), new RouteData(), new ActionDescriptor()));
             var mockUrlHelperFactory = new Mock<IUrlHelperFactory>();
-            mockUrlHelperFactory.Setup(f => f.GetUrlHelper(It.IsAny<ControllerContext>())).Returns(mockUrlHelper.Object);
+            mockUrlHelperFactory.Setup(f => f.GetUrlHelper(It.IsAny<ActionContext>())).Returns(urlHelper);
             return mockUrlHelperFactory.Object; 
         });
         services.AddScoped<IActionContextAccessor>(sp => {
             var actionContextAccessor = new Mock<IActionContextAccessor>();
+            actionContextAccessor
+                .SetupGet(a => a.ActionContext)
+                .Returns(new ActionContext(new DefaultHttpContext(), new RouteData(), new ActionDescriptor()));
             return actionContextAccessor.Object;
         });
 
@@ -171,7 +160,29 @@ internal class DependecyRegistrar
         services.AddSingleton<ISettingService>(mockSettingService.Object);
         var mockLocalizationService = new Mock<ILocalizationService>();
         services.AddSingleton<ILocalizationService>(mockLocalizationService.Object);
+        var mockLanguageService = new Mock<ILanguageService>();
+        services.AddSingleton<ILanguageService>(mockLanguageService.Object);
+        var mockNopUrlHelper = new Mock<INopUrlHelper>();
+        services.AddSingleton<INopUrlHelper>(mockNopUrlHelper.Object);
         var mockWebHelper = new Mock<IWebHelper>();
         services.AddSingleton<IWebHelper>(mockWebHelper.Object);
+    }
+
+    private sealed class SimplePayTestUrlHelper : UrlHelperBase
+    {
+        public SimplePayTestUrlHelper(ActionContext actionContext) : base(actionContext)
+        {
+        }
+
+        public override string Action(UrlActionContext actionContext) => actionContext.Action switch
+        {
+            "Success" => "http://localhost/simplepaycallback/success",
+            "Fail" => "http://localhost/simplepaycallback/fail",
+            "Cancel" => "http://localhost/simplepaycallback/cancel",
+            "Timeout" => "http://localhost/simplepaycallback/timeout",
+            _ => null
+        };
+
+        public override string RouteUrl(UrlRouteContext routeContext) => string.Empty;
     }
 }

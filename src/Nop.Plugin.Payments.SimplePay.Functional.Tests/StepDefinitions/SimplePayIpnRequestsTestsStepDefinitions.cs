@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using System.Text;
+using Microsoft.AspNetCore.Http;
 using Nop.Plugin.Payments.SimplePay.Controllers;
 using Nop.Plugin.Payments.SimplePay.Functional.Tests.Drivers;
 using Nop.Plugin.Payments.SimplePay.Functional.Tests.Support;
@@ -164,6 +165,7 @@ public class SimplePayIpnRequestsTestsStepDefinitions
             {
                 Request =
                     {
+                        Body = new MemoryStream(Encoding.UTF8.GetBytes(_jsonString)),
                         Headers =
                         {
                             new KeyValuePair<string, Microsoft.Extensions.Primitives.StringValues>("Signature", signature)

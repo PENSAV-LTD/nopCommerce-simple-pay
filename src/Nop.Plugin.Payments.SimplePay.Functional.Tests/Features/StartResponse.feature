@@ -26,11 +26,11 @@ Scenario: Throw exception if signature is not sent in the header
     When StartRequest is sent for ValidResponse
     Then Response throws exception
 
-# Test Payment url is included in the html page
-Scenario: Payment url is included in the html page
+# Test payment url is used as the redirect destination
+Scenario: Payment url is used as the redirect destination
     Given StartResponse setup valid signature
     When StartRequest is sent for ValidResponse
-    Then Response contains payment url
+    Then Response redirects to payment url
 
 # Example
 # {

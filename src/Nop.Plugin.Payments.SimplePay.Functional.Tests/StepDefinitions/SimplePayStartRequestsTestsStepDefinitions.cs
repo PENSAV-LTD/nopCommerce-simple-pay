@@ -27,6 +27,7 @@ namespace Nop.Plugin.Payments.SimplePay.Functional.Tests.StepDefinitions
         public void GivenMerchantKeyIsSetAs(string merchantKey)
         {
             _merchantKey = merchantKey;
+            DependecyRegistrar.SimplePaySettings.Merchant = merchantKey;
             DependecyRegistrar.SimplePaySettings.MerchantKey = merchantKey;
         }
 

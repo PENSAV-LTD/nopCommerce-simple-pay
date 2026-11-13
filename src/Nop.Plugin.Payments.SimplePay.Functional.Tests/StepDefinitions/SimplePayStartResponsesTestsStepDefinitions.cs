@@ -138,11 +138,11 @@ namespace Nop.Plugin.Payments.SimplePay.Functional.Tests.StepDefinitions
             simplePayError.ErrorCodes[0].Should().Be(5321);
         }
 
-        [Then("Response contains payment url")]
-        public void ThenResponseContainsPaymentUrl()
+        [Then("Response redirects to payment url")]
+        public void ThenResponseRedirectsToPaymentUrl()
         {
             DependecyRegistrar.MockResponse.Verify(
-                r => r.Redirect(@"/SimplePay/Payment?paymentUrl=https%3A%2F%2Fsandbox.simplepay.hu%2Fpay%2Fpay%2FpspHU%2F8f4oKRec5R1B696xlxbOcj1jRhhABA2pwSLQDPW60zoGSDWzDU&orderId=1"), 
+                r => r.Redirect("https://sandbox.simplepay.hu/pay/pay/pspHU/8f4oKRec5R1B696xlxbOcj1jRhhABA2pwSLQDPW60zoGSDWzDU"),
                 Times.AtLeastOnce);
         }
 
