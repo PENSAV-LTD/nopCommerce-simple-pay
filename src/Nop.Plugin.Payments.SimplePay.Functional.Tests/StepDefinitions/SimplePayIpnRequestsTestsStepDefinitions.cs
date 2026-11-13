@@ -44,7 +44,7 @@ public class SimplePayIpnRequestsTestsStepDefinitions
     [Then("Response is Validate")]
     public void ThenResponseIsValidate()
     {
-        _simplePayIpnController.Ipn(_jsonString).GetAwaiter().GetResult();
+        _simplePayIpnController.Ipn().GetAwaiter().GetResult();
     }
 
     [Given("IpnRequest setup for Finished")]
@@ -62,7 +62,7 @@ public class SimplePayIpnRequestsTestsStepDefinitions
     [Then("Response is Finished")]
     public void ThenResponseIsFinished()
     {
-        _simplePayIpnController.Ipn(_jsonString).GetAwaiter().GetResult();
+        _simplePayIpnController.Ipn().GetAwaiter().GetResult();
     }
 
     [Then("Order set as payed")]
@@ -86,7 +86,7 @@ public class SimplePayIpnRequestsTestsStepDefinitions
     [Then("Response is Authorized")]
     public void ThenResponseIsAuthorized()
     {
-        _simplePayIpnController.Ipn(_jsonString).GetAwaiter().GetResult();
+        _simplePayIpnController.Ipn().GetAwaiter().GetResult();
     }
 
     [Given("IpnRequest setup for Reversed")]
@@ -104,7 +104,7 @@ public class SimplePayIpnRequestsTestsStepDefinitions
     [Then("Response is Reversed")]
     public void ThenResponseIsReversed()
     {
-        _simplePayIpnController.Ipn(_jsonString).GetAwaiter().GetResult();
+        _simplePayIpnController.Ipn().GetAwaiter().GetResult();
     }
 
     [Given("IpnRequest setup for Cancelled")]
@@ -122,7 +122,7 @@ public class SimplePayIpnRequestsTestsStepDefinitions
     [Then("Response is Cancelled")]
     public void ThenResponseIsCancelled()
     {
-        _simplePayIpnController.Ipn(_jsonString).GetAwaiter().GetResult();
+        _simplePayIpnController.Ipn().GetAwaiter().GetResult();
     }
 
     [Given("IpnRequest setup for Timeout")]
@@ -140,7 +140,7 @@ public class SimplePayIpnRequestsTestsStepDefinitions
     [Then("Response is Timeout")]
     public void ThenResponseIsTimeout()
     {
-        _simplePayIpnController.Ipn(_jsonString).GetAwaiter().GetResult();
+        _simplePayIpnController.Ipn().GetAwaiter().GetResult();
     }
 
     private void SetupSignatureAndJsonWithStatus(string status)

@@ -35,7 +35,7 @@ public class SimplePayIpnController : BasePublicController
     }
 
     [HttpPost]
-    public async Task<string> Ipn([FromBody] string param)
+    public async Task<string> Ipn()
     {
         Request.EnableBuffering();
         using var reader = new StreamReader(Request.Body, Encoding.UTF8, detectEncodingFromByteOrderMarks: false, leaveOpen: true);

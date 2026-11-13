@@ -36,7 +36,7 @@ public class SimplePayIpnResponsesTestsStepDefinitions
     {
         SetupSignatureAndJsonWithStatus(IpnStatuses.FINISHED);
         SetupHttpContextWithSignatureHeader(_signature);
-        _resultJson = _simplePayIpnController.Ipn(_jsonString).GetAwaiter().GetResult();
+        _resultJson = _simplePayIpnController.Ipn().GetAwaiter().GetResult();
     }
 
 
