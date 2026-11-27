@@ -11,20 +11,20 @@ public class PaymentRequestsMigration : Migration
 {
     public override void Down()
     {
-        this.DeleteTableIfExists<PaymentRequests>();
-        if (Schema.Table(nameof(Responses)).Column(nameof(Responses.CreatedOnUtc)).Exists())
-            Delete.Column(nameof(Responses.CreatedOnUtc)).FromTable(nameof(Responses));
-        if (Schema.Table(nameof(Responses)).Column(nameof(Responses.Status)).Exists())
-            Delete.Column(nameof(Responses.Status)).FromTable(nameof(Responses));
+        this.DeleteTableIfExists<SimplePayPaymentRequests>();
+        if (Schema.Table(nameof(SimplePayResponses)).Column(nameof(SimplePayResponses.CreatedOnUtc)).Exists())
+            Delete.Column(nameof(SimplePayResponses.CreatedOnUtc)).FromTable(nameof(SimplePayResponses));
+        if (Schema.Table(nameof(SimplePayResponses)).Column(nameof(SimplePayResponses.Status)).Exists())
+            Delete.Column(nameof(SimplePayResponses.Status)).FromTable(nameof(SimplePayResponses));
     }
 
     public override void Up()
     {
-        this.CreateTableIfNotExists<PaymentRequests>();
-        if (!Schema.Table(nameof(Responses)).Column(nameof(Responses.Status)).Exists())
-            Alter.Table(nameof(Responses)).AddColumn(nameof(Responses.Status)).AsString(100).Nullable();
-        if (!Schema.Table(nameof(Responses)).Column(nameof(Responses.CreatedOnUtc)).Exists())
-            Alter.Table(nameof(Responses)).AddColumn(nameof(Responses.CreatedOnUtc)).AsDateTime().Nullable();
+        this.CreateTableIfNotExists<SimplePayPaymentRequests>();
+        if (!Schema.Table(nameof(SimplePayResponses)).Column(nameof(SimplePayResponses.Status)).Exists())
+            Alter.Table(nameof(SimplePayResponses)).AddColumn(nameof(SimplePayResponses.Status)).AsString(100).Nullable();
+        if (!Schema.Table(nameof(SimplePayResponses)).Column(nameof(SimplePayResponses.CreatedOnUtc)).Exists())
+            Alter.Table(nameof(SimplePayResponses)).AddColumn(nameof(SimplePayResponses.CreatedOnUtc)).AsDateTime().Nullable();
 
         this.AddOrUpdateLocaleResource(new Dictionary<string, string>(Translations.Admin.EnglishTranslation));
     }

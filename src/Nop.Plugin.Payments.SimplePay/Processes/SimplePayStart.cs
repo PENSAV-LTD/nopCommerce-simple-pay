@@ -46,7 +46,7 @@ public class SimplePayStart
     {
         var simplePayUrlProvider = GetSimplePayUrlProvider();
         var message = JsonSerializer.Serialize(request, _options);
-        await _responseService.InsertPaymentRequestAsync(new PaymentRequests
+        await _responseService.InsertPaymentRequestAsync(new SimplePayPaymentRequests
         {
             OrderRef = request.OrderRef,
             Currency = request.Currency,

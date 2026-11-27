@@ -58,13 +58,13 @@ public class SimplePayIpnController : BasePublicController
             throw new SimplePayInvalidOrderRefException();
         }
 
-        await _responseService.InsertResponseAsync(new Responses
+        await _responseService.InsertResponseAsync(new SimplePayResponses
         {
             OrderId = request.OrderRef,
             MerchantId = request.Merchant,
             TransactionId = request.TransactionId,
             Status = request.Status,
-            Events = new ResponseEvents { Name = "IPN" }
+            Events = new SimplePayResponseEvents { Name = "IPN" }
         });
 
         if (request.Status == IpnStatuses.FINISHED)

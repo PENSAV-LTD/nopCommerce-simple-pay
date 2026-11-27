@@ -2,7 +2,7 @@
 
 namespace Nop.Plugin.Payments.SimplePay.Domain;
 
-public class PaymentRequests : BaseEntity
+public class SimplePayPaymentRequests : BaseEntity
 {
     public string OrderRef { get; set; }
     public string Currency { get; set; }

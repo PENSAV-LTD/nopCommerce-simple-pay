@@ -78,18 +78,18 @@ public class SimplePayCallbackController : BasePublicController
         return JsonSerializer.Deserialize<CallbackResponse>(json);
     }
 
-    private Responses ConvertToDomain(CallbackResponse callbackResponse)
+    private SimplePayResponses ConvertToDomain(CallbackResponse callbackResponse)
     {
         if (callbackResponse == null)
             throw new ArgumentNullException(nameof(callbackResponse));
-        return new Responses
+        return new SimplePayResponses
         {
             OrderId = callbackResponse.OrderRef,
             Code = callbackResponse.ResponseCode,
             MerchantId = callbackResponse.Merchant,
             TransactionId = callbackResponse.TransactionId,
             Status = callbackResponse.Event,
-            Events = new ResponseEvents { Name = callbackResponse.Event }
+            Events = new SimplePayResponseEvents { Name = callbackResponse.Event }
         };
     }
 }
