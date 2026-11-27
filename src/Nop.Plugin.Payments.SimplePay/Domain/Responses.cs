@@ -9,6 +9,8 @@ public class Responses : BaseEntity
     public ResponseEvents Event { get; set; }
     public string MerchantId { get; set; }
     public string OrderId { get; set; }
+    public string Status { get; set; }
+    public DateTime? CreatedOnUtc { get; set; }
 
     public virtual ResponseEvents Events { get; set; }
 }

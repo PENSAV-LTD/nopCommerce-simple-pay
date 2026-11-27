@@ -21,6 +21,7 @@
       <None Remove="logo.png" />
       <None Remove="plugin.json" />
       <None Remove="Views\Admin\Configuration\Configure.cshtml" />
+      <None Remove="Views\Admin\Logs.cshtml" />
       <None Remove="Views\Callback\Cancel.cshtml" />
       <None Remove="Views\Callback\Fail.cshtml" />
       <None Remove="Views\Callback\Success.cshtml" />
@@ -48,6 +49,9 @@
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Content>
       <Content Include="Views\Admin\Configuration\Configure.cshtml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="Views\Admin\Logs.cshtml">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Content>
       <Content Include="Views\Callback\Cancel.cshtml">

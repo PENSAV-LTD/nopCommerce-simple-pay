@@ -88,6 +88,7 @@ public class SimplePayCallbackController : BasePublicController
             Code = callbackResponse.ResponseCode,
             MerchantId = callbackResponse.Merchant,
             TransactionId = callbackResponse.TransactionId,
+            Status = callbackResponse.Event,
             Events = new ResponseEvents { Name = callbackResponse.Event }
         };
     }

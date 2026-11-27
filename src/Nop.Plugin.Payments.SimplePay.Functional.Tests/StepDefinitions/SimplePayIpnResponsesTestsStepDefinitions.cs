@@ -8,6 +8,7 @@ using Nop.Plugin.Payments.SimplePay.Messages.Validators;
 using Nop.Plugin.Payments.SimplePay.Models;
 using Nop.Plugin.Payments.SimplePay.Models.Responses;
 using Nop.Plugin.Payments.SimplePay.Settings;
+using Nop.Plugin.Payments.SimplePay.Services;
 using Nop.Services.Orders;
 
 namespace Nop.Plugin.Payments.SimplePay.Functional.Tests.StepDefinitions;
@@ -25,10 +26,11 @@ public class SimplePayIpnResponsesTestsStepDefinitions
     IOrderService orderService,
     IOrderProcessingService orderProcessingService,
     IMessageToSendValidator messageToSendValidator,
-    SimplePaySettings simplePaySettings
+    SimplePaySettings simplePaySettings,
+    IResponseService responseService
     )
     {
-        _simplePayIpnController = new SimplePayIpnController(orderService, orderProcessingService, messageToSendValidator, simplePaySettings);
+        _simplePayIpnController = new SimplePayIpnController(orderService, orderProcessingService, messageToSendValidator, simplePaySettings, responseService);
         _messageToSendValidator = messageToSendValidator;
     }
 

@@ -9,6 +9,8 @@ using Nop.Plugin.Payments.SimplePay.Models;
 using Nop.Plugin.Payments.SimplePay.Models.Requests;
 using Nop.Plugin.Payments.SimplePay.Models.Responses;
 using Nop.Plugin.Payments.SimplePay.Settings;
+using Nop.Plugin.Payments.SimplePay.Domain;
+using Nop.Plugin.Payments.SimplePay.Services;
 using Nop.Services.Orders;
 using Nop.Web.Controllers;
 
@@ -20,18 +22,21 @@ public class SimplePayIpnController : BasePublicController
     private readonly IOrderProcessingService _orderProcessingService;
     private readonly IMessageToSendValidator _messageToSendValidator;
     private readonly SimplePaySettings _simplePaySettings;
+    private readonly IResponseService _responseService;
 
     public SimplePayIpnController(
         IOrderService orderService,
         IOrderProcessingService orderProcessingService,
         IMessageToSendValidator messageToSendValidator,
-        SimplePaySettings simplePaySettings
+        SimplePaySettings simplePaySettings,
+        IResponseService responseService
         )
     {
         _orderService = orderService;
         _orderProcessingService = orderProcessingService;
         _messageToSendValidator = messageToSendValidator;
         _simplePaySettings = simplePaySettings;
+        _responseService = responseService;
     }
 
     [HttpPost]
@@ -52,6 +57,16 @@ public class SimplePayIpnController : BasePublicController
         {
             throw new SimplePayInvalidOrderRefException();
         }
+
+        await _responseService.InsertResponseAsync(new Responses
+        {
+            OrderId = request.OrderRef,
+            MerchantId = request.Merchant,
+            TransactionId = request.TransactionId,
+            Status = request.Status,
+            Events = new ResponseEvents { Name = "IPN" }
+        });
+
         if (request.Status == IpnStatuses.FINISHED)
         {
             var order = await _orderService.GetOrderByIdAsync(orderId);

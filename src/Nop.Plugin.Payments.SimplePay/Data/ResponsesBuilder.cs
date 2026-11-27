@@ -14,6 +14,8 @@ public class ResponsesBuilder : NopEntityBuilder<Domain.Responses>
             .WithColumn(nameof(Responses.TransactionId)).AsInt64().NotNullable()
             .WithColumn(nameof(Responses.EventId)).AsInt32().NotNullable().ForeignKey<ResponseEvents>()
             .WithColumn(nameof(Responses.MerchantId)).AsString(100).NotNullable()
-            .WithColumn(nameof(Responses.OrderId)).AsString(100).NotNullable();
+            .WithColumn(nameof(Responses.OrderId)).AsString(100).NotNullable()
+            .WithColumn(nameof(Responses.Status)).AsString(100).Nullable()
+            .WithColumn(nameof(Responses.CreatedOnUtc)).AsDateTime().Nullable();
     }
 }

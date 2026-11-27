@@ -1,0 +1,81 @@
+@using Nop.Plugin.Payments.SimplePay.Models.Admin
+@using Nop.Web.Framework.Models.DataTables
+@model SimplePayLogSearchModel
+
+@{
+    Layout = "_AdminLayout";
+    NopHtml.SetActiveMenuItemSystemName(Model.SystemName);
+
+    ViewBag.PageTitle = T(Model.TitleResourceKey).Text;
+
+    var columns = new List<ColumnProperty>
+    {
+        new(nameof(SimplePayLogModel.Id))
+        {
+            Title = "ID",
+            Width = "80"
+        },
+        new(nameof(SimplePayLogModel.OrderRef))
+        {
+            Title = T(Admin.ORDER_REFERENCE).Text
+        }
+    };
+
+    if (Model.ListAction == "PaymentRequestsList")
+    {
+        columns.Add(new(nameof(SimplePayLogModel.Total))
+        {
+            Title = T(Admin.TOTAL).Text
+        });
+        columns.Add(new(nameof(SimplePayLogModel.Currency))
+        {
+            Title = T(Admin.CURRENCY).Text
+        });
+    }
+    else
+    {
+        columns.Add(new(nameof(SimplePayLogModel.Event))
+        {
+            Title = T(Admin.EVENT).Text
+        });
+        columns.Add(new(nameof(SimplePayLogModel.Status))
+        {
+            Title = T(Admin.STATUS).Text
+        });
+        columns.Add(new(nameof(SimplePayLogModel.TransactionId))
+        {
+            Title = T(Admin.TRANSACTION_ID).Text
+        });
+        columns.Add(new(nameof(SimplePayLogModel.ResponseCode))
+        {
+            Title = T(Admin.RESPONSE_CODE).Text
+        });
+    }
+
+    columns.Add(new(nameof(SimplePayLogModel.CreatedOnUtc))
+    {
+        Title = T(Admin.CREATED_ON_UTC).Text,
+        Render = new RenderDate()
+    });
+}
+
+<div class="content-header clearfix">
+    <h1 class="float-left">@T(Model.TitleResourceKey)</h1>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-default">
+            <div class="card-body">
+                @await Html.PartialAsync("Table", new DataTablesModel
+                {
+                    Name = "simplepay-grid",
+                    UrlRead = new DataUrl(Model.ListAction, "SimplePayAdmin", null),
+                    Length = Model.PageSize,
+                    LengthMenu = Model.AvailablePageSizes,
+                    ColumnCollection = columns
+                })
+            </div>
+        </div>
+    </div>
+</section>

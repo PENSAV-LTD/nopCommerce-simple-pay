@@ -126,6 +126,8 @@ public class SimplePayPaymentProcessor : BasePlugin, IPaymentMethod
         await _localizationService.AddOrUpdateLocaleResourceAsync(Translations.Configuration.HungarianTranslation, hungarianLanguage?.Id ?? 0);
         await _localizationService.AddOrUpdateLocaleResourceAsync(Translations.Common.EnglishTranslation);
         await _localizationService.AddOrUpdateLocaleResourceAsync(Translations.Common.HungarianTranslation, hungarianLanguage?.Id ?? 0);
+        await _localizationService.AddOrUpdateLocaleResourceAsync(Translations.Admin.EnglishTranslation);
+        await _localizationService.AddOrUpdateLocaleResourceAsync(Translations.Admin.HungarianTranslation, hungarianLanguage?.Id ?? 0);
         await base.InstallAsync();
     }
 
@@ -140,6 +142,8 @@ public class SimplePayPaymentProcessor : BasePlugin, IPaymentMethod
         await _localizationService.DeleteLocaleResourcesAsync(Translations.Configuration.HungarianTranslation.Keys.ToList(), hungarianLanguage?.Id ?? 0);
         await _localizationService.DeleteLocaleResourcesAsync(Translations.Common.EnglishTranslation.Keys.ToList());
         await _localizationService.DeleteLocaleResourcesAsync(Translations.Common.HungarianTranslation.Keys.ToList(), hungarianLanguage?.Id ?? 0);
+        await _localizationService.DeleteLocaleResourcesAsync(Translations.Admin.EnglishTranslation.Keys.ToList());
+        await _localizationService.DeleteLocaleResourcesAsync(Translations.Admin.HungarianTranslation.Keys.ToList(), hungarianLanguage?.Id ?? 0);
         await base.UninstallAsync();
     }
 

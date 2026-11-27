@@ -7,6 +7,8 @@ using Nop.Plugin.Payments.SimplePay.Settings;
 using Microsoft.Extensions.DependencyInjection;
 using Nop.Plugin.Payments.SimplePay.Exceptions;
 using System.Text.Json.Serialization.Metadata;
+using Nop.Plugin.Payments.SimplePay.Domain;
+using Nop.Plugin.Payments.SimplePay.Services;
 
 namespace Nop.Plugin.Payments.SimplePay.Processes;
 public class SimplePayStart
@@ -16,6 +18,7 @@ public class SimplePayStart
     private readonly ISimplePayUrlsProvider _productionUrlProvider;
     private readonly IMessageToSendValidator _messageToSendValidator;
     private readonly SimplePaySettings _simplePaySettings;
+    private readonly IResponseService _responseService;
     private readonly JsonSerializerOptions _options;
 
     public SimplePayStart(
@@ -23,7 +26,8 @@ public class SimplePayStart
         [FromKeyedServices("SANDBOX")] ISimplePayUrlsProvider sandboxUrlProvider,
         [FromKeyedServices("PRODUCTION")] ISimplePayUrlsProvider productionUrlProvider,
         IMessageToSendValidator messageToSendValidator,
-        SimplePaySettings simplePaySettings
+        SimplePaySettings simplePaySettings,
+        IResponseService responseService
         )
     {
         _httpClientFactory = httpClientFactory;
@@ -31,6 +35,7 @@ public class SimplePayStart
         _productionUrlProvider = productionUrlProvider;
         _messageToSendValidator = messageToSendValidator;
         _simplePaySettings = simplePaySettings;
+        _responseService = responseService;
         _options = new JsonSerializerOptions
         {
             DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
@@ -41,6 +46,12 @@ public class SimplePayStart
     {
         var simplePayUrlProvider = GetSimplePayUrlProvider();
         var message = JsonSerializer.Serialize(request, _options);
+        await _responseService.InsertPaymentRequestAsync(new PaymentRequests
+        {
+            OrderRef = request.OrderRef,
+            Currency = request.Currency,
+            Total = request.Total
+        });
         using StringContent content = new(message, Encoding.UTF8, "application/json");
         content.Headers.Add("Signature", _messageToSendValidator.CalculateSignature(_simplePaySettings.MerchantKey, message));
 

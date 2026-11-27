@@ -10,13 +10,15 @@ public class SchemaMigration : Migration
 {
     public override void Down()
     {
-        this.DeleteTableIfExists<ResponseEvents>();
         this.DeleteTableIfExists<Responses>();
+        this.DeleteTableIfExists<PaymentRequests>();
+        this.DeleteTableIfExists<ResponseEvents>();
     }
 
     public override void Up()
     {
         this.CreateTableIfNotExists<ResponseEvents>();
         this.CreateTableIfNotExists<Responses>();
+        this.CreateTableIfNotExists<PaymentRequests>();
     }
 }
